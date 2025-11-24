@@ -1,10 +1,9 @@
-class Layer:
+import torch
+import torch.nn as nn
+
+class Layer(nn.Module):
     def __init__(self):
-        self.params = {}
-        self.grads = {}
+        super().__init__()
 
-    def forward(self, inputs):
-        raise NotImplementedError
-
-    def backward(self, grad):
+    def forward(self, x):
         raise NotImplementedError

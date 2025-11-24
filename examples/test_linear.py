@@ -1,4 +1,4 @@
-import numpy as np
+import torch
 import sys
 import os
 
@@ -14,9 +14,9 @@ def test_linear_forward():
     batch_size = 32
     
     layer = Linear(input_dim, output_dim)
-    x = np.random.randn(batch_size, input_dim)
+    x = torch.randn(batch_size, input_dim)
     
-    y = layer.forward(x)
+    y = layer(x)
     
     assert y.shape == (batch_size, output_dim)
     print("Linear Forward Passed!")
@@ -28,18 +28,18 @@ def test_linear_backward():
     batch_size = 32
     
     layer = Linear(input_dim, output_dim)
-    x = np.random.randn(batch_size, input_dim)
+    x = torch.randn(batch_size, input_dim, requires_grad=True)
     
     # Forward
-    y = layer.forward(x)
+    y = layer(x)
     
     # Backward
-    grad = np.random.randn(batch_size, output_dim)
-    dx = layer.backward(grad)
+    grad = torch.randn(batch_size, output_dim)
+    y.backward(grad)
     
-    assert dx.shape == (batch_size, input_dim)
-    assert layer.grads["W"].shape == (input_dim, output_dim)
-    assert layer.grads["b"].shape == (output_dim,)
+    assert x.grad.shape == (batch_size, input_dim)
+    assert layer.weight.grad.shape == (input_dim, output_dim)
+    assert layer.bias.grad.shape == (output_dim,)
     print("Linear Backward Passed!")
 
 if __name__ == "__main__":
