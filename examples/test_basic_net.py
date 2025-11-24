@@ -5,7 +5,7 @@ import os
 # Add parent directory to path to import utils
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from models.basic_net import BasicNet
+from models import BasicNet
 
 def test_basic_net():
     print("Testing BasicNet...")

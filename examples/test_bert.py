@@ -5,7 +5,7 @@ import os
 # Add parent directory to path to import utils
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from models.bert import BERT
+from models import BERT
 
 def test_bert():
     print("Testing BERT...")

@@ -5,7 +5,7 @@ import os
 # Add parent directory to path to import utils
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from models.vae import VAE, vae_loss
+from models import VAE, vae_loss
 
 def test_vae():
     print("Testing VAE...")
