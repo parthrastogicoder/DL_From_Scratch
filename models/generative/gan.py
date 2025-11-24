@@ -8,6 +8,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.activation import ReLU, Sigmoid, Tanh
 from utils.linear import Linear
+from models.base import BaseModel
 
 class Generator(nn.Module):
     def __init__(self, latent_dim, img_shape):
@@ -53,7 +54,7 @@ class Discriminator(nn.Module):
         validity = self.model(img_flat)
         return validity
 
-class GAN(nn.Module):
+class GAN(BaseModel):
     def __init__(self, latent_dim, img_shape):
         super().__init__()
         self.generator = Generator(latent_dim, img_shape)

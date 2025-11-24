@@ -12,6 +12,7 @@ from utils.layer import Layer
 from utils.normalization import LayerNorm
 from utils.activation import ReLU, Softmax
 from utils.linear import Linear
+from models.base import BaseModel
 
 class FeedForward(Layer):
     def __init__(self, d_model, d_ff, dropout=0.1):
@@ -43,7 +44,7 @@ class DecoderLayer(Layer):
         x = self.norm2(x + self.dropout(ff_output))
         return x
 
-class GPT(nn.Module):
+class GPT(BaseModel):
     def __init__(self, vocab_size, d_model=768, num_heads=12, num_layers=12, d_ff=3072, max_len=512, dropout=0.1):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, d_model)

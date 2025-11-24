@@ -8,6 +8,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.activation import ReLU, Softmax
 from utils.normalization import BatchNorm2d
+from models.base import BaseModel
 
 class ConvBlock(nn.Module):
     def __init__(self, in_channels, out_channels, kernel_size=3, stride=1, padding=1):
@@ -24,7 +25,7 @@ class ConvBlock(nn.Module):
         x = self.pool(x)
         return x
 
-class CNN(nn.Module):
+class CNN(BaseModel):
     def __init__(self, in_channels, num_classes, hidden_channels=[32, 64]):
         super().__init__()
         self.layers = nn.ModuleList()

@@ -8,6 +8,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.activation import ReLU
 from utils.normalization import BatchNorm2d
+from models.base import BaseModel
 
 class ResidualBlock(nn.Module):
     def __init__(self, in_channels, out_channels, stride=1):
@@ -32,7 +33,7 @@ class ResidualBlock(nn.Module):
         out = self.relu(out)
         return out
 
-class ResNet(nn.Module):
+class ResNet(BaseModel):
     def __init__(self, block, num_blocks, num_classes=10):
         super().__init__()
         self.in_channels = 64

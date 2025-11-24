@@ -8,8 +8,9 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.activation import ReLU, Sigmoid
 from utils.linear import Linear
+from models.base import BaseModel
 
-class VAE(nn.Module):
+class VAE(BaseModel):
     def __init__(self, input_dim, hidden_dim, latent_dim):
         super().__init__()
         

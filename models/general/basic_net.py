@@ -8,8 +8,9 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.linear import Linear
 from utils.activation import ReLU, Sigmoid, Softmax
+from models.base import BaseModel
 
-class BasicNet(nn.Module):
+class BasicNet(BaseModel):
     def __init__(self, input_dim, hidden_dims, output_dim, activation='relu', output_activation=None):
         super().__init__()
         self.layers = nn.ModuleList()
